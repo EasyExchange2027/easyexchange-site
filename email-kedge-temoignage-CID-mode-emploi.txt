@@ -1,0 +1,57 @@
+PACK CID — e-mail témoignage KEDGE (bannière embarquée)
+========================================================
+
+Objectif : la bannière s'affiche TOUJOURS, même si le client bloque les images
+externes (cas d'Outlook par défaut). L'image voyage DANS le mail, pas via une URL.
+
+CONTENU DU PACK
+---------------
+1. email-kedge-temoignage-cid.html   -> le corps HTML (la bannière y pointe sur
+                                        src="cid:easyexchange-banner")
+2. img/easyexchange-email.png        -> l'image à embarquer (1200x280, ~157 Ko)
+
+RÈGLE D'OR
+----------
+Le HTML contient :  <img src="cid:easyexchange-banner" ...>
+L'image jointe doit porter l'identifiant :  Content-ID: <easyexchange-banner>
+(c'est CE lien "cid" <-> "Content-ID" qui fait apparaître la bannière)
+
+ENVOI PAR OUTIL / SCRIPT (recommandé pour un envoi en nombre)
+-------------------------------------------------------------
+Construire un message multipart/related :
+
+  multipart/related
+   ├─ text/html                          = contenu de email-kedge-temoignage-cid.html
+   └─ image/png                          = easyexchange-email.png
+        Content-ID: <easyexchange-banner>
+        Content-Disposition: inline; filename="easyexchange-email.png"
+
+Points à respecter :
+  - Content-ID EXACTEMENT "easyexchange-banner" (entre chevrons < >).
+  - Dans le HTML, le src est "cid:easyexchange-banner" (SANS les chevrons).
+  - Type MIME de l'image : image/png.
+  - Garder aussi une version texte brut (text/plain) : fichier
+    email-kedge-temoignage.txt, dans un multipart/alternative englobant.
+
+Exemples :
+  - Python : email.mime.image.MIMEImage(png, 'png') puis
+    img.add_header('Content-ID', '<easyexchange-banner>')
+    img.add_header('Content-Disposition', 'inline', filename='easyexchange-email.png')
+  - La plupart des plateformes d'e-mailing ont une case "image inline / embarquée"
+    où l'on choisit l'ID de contenu : mettre easyexchange-banner.
+
+ENVOI À LA MAIN DEPUIS OUTLOOK (sans outil)
+-------------------------------------------
+Le CID n'est pas pratique à poser à la main dans Outlook. Pour un envoi manuel,
+la méthode la plus simple reste le copier-coller :
+  1. Ouvrir email-kedge-temoignage.html (version hébergée) dans Chrome/Edge.
+  2. Tout sélectionner (Ctrl+A), copier (Ctrl+C).
+  3. Nouveau message Outlook -> coller (Ctrl+V) dans le corps.
+  Outlook télécharge la bannière et l'embarque tout seul (= CID automatique).
+Dans les deux cas : s'envoyer un test d'abord et le regarder.
+
+À SAVOIR (moteur Word d'Outlook)
+--------------------------------
+  - Les coins arrondis deviennent carrés (normal, propre).
+  - Les media queries et le fond "dark mode" du <style> sont ignorés ; le rendu
+    repose sur les styles en ligne (déjà en place).

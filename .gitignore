@@ -1,6 +1,5 @@
 .DS_Store
 # Backend Apps Script (clone clasp) : jamais publié sur GitHub Pages
 /backend/
-# E-mail KEDGE (livrable interne, jamais publié sur le site)
-email-kedge-temoignage.html
-email-kedge-temoignage.txt
+# E-mail KEDGE (livrables internes, jamais publiés sur le site)
+email-kedge-temoignage*
