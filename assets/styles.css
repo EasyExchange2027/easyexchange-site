@@ -1219,22 +1219,10 @@ html.avc-open,html.avc-open body{overflow:hidden}
 .flt-stars button:hover~button{color:#d6dbe4}
 .flt-stars button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 
-/* ---------- labels de reconnaissance (préfixe rco-) ---------- */
-.rco-row{display:flex;flex-wrap:wrap;gap:6px}
-.rco{display:inline-flex;flex:none;align-items:center;min-height:26px;padding:2px 10px;border-radius:8px;background:#eef2f8;color:var(--ink-2);font:700 12px var(--sans);letter-spacing:.02em}
-.rco-3{background:#fff4d6;color:#7a4f00}
-.rco-3::before{content:"♛";margin-right:5px;font-size:13px}
-.rco-ft{background:#fbe9dd;color:#8a3a12}
-.rco-qs{background:var(--sky-100);color:var(--blue-700)}
 .flt-src{margin-top:12px;font-size:13px;color:var(--mute)}
 .flt-src summary{cursor:pointer;font-weight:700;color:var(--blue-700);min-height:32px;display:flex;align-items:center}
 .flt-src p{margin:8px 0 0;line-height:1.5}
-.rco-row.rco-sm{gap:4px;margin-top:5px}
-.rco-sm .rco{min-height:20px;padding:1px 7px;border-radius:6px;font-size:11px;white-space:nowrap}
-.rco-sm .rco-3::before{font-size:11px;margin-right:3px}
-.thero .id .rco-row{margin-top:10px}
 .ticket .row>div{min-width:0;flex:1}
-.rk-p .rco-sm .rco:not(:first-child){display:none}
 .ticket .fac{display:block;white-space:normal}
 @media(max-width:600px){.tkw .ticket .row{padding-right:0}.tkw .ticket .row>div{padding-right:44px}.tkw .ticket .row .rco-row,.tkw .ticket .row .fac{margin-right:-44px}.tkw .ticket .fac{white-space:nowrap}}
 @media(max-width:600px){.tkw .ticket .lg{width:54px;height:46px;padding:4px}.tkw .ticket .row{gap:10px}.tkw .ticket h3{font-size:16px;overflow-wrap:break-word}
