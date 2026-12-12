@@ -1,3 +1,33 @@
+/* Témoignage : onglets « qui » (changer d'étudiant d'un clic sur le prénom)
+   + sommaire latéral (.toc) avec surbrillance de la section au défilement.
+   Indépendant du signalement : tourne sur toute page ayant un .toc. */
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toc = $('.toc'); if (!toc) return;   // pas une page témoignage
+  let spy = null;
+  function buildToc() {
+    const iv = $('.iv:not([hidden])'); if (!iv) return;
+    const secs = $$('.sec', iv);
+    toc.innerHTML = '<b>Sommaire</b>' + secs.map(s => `<a href="#${s.id}">${esc($('h2', s).textContent)}</a>`).join('');
+    spy && spy.disconnect();
+    spy = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) $$('a', toc).forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), {rootMargin: '-30% 0px -60% 0px'});
+    secs.forEach(s => spy.observe(s));
+  }
+  const wt = $$('.who-tab');
+  wt.forEach(t => t.addEventListener('click', () => {
+    wt.forEach(x => x.setAttribute('aria-selected', x === t));
+    $$('.iv').forEach(iv => iv.hidden = iv.id !== t.dataset.iv);
+    buildToc();
+    const lec = $('#lecture');
+    if (lec) { const top = lec.getBoundingClientRect().top + scrollY - 100; if (scrollY > top) scrollTo({top}); }
+  }));
+  buildToc();
+})();
+
 /* Signaler une erreur ou un contenu sur une page témoignage.
    N'apparaît que si l'API est renseignée (data-api sur <html>) : avant déploiement, rien. */
 (() => {
