@@ -1,7 +1,7 @@
 /* Signaler une erreur ou un contenu sur une page témoignage.
    N'apparaît que si l'API est renseignée (data-api sur <html>) : avant déploiement, rien. */
 (() => {
-  const API = '';   // ← colle ici l'URL /exec du script Google après déploiement (une seule fois)
+  const API = 'https://script.google.com/macros/s/AKfycbyGVE7vv8TwVWr14qb3fZDFE423iQK6hwxx2kQSV-ZEtzwyMDTYe9ui1Dmg6FZAmOZqAg/exec';   // ← colle ici l'URL /exec du script Google après déploiement (une seule fois)
   if (!API) return;
   const RAISONS = ['Contenu inapproprié ou offensant', 'Informations personnelles', 'Faux témoignage ou spam', 'Erreur factuelle', 'Autre'];
   const slug = (location.pathname.split('/').filter(Boolean).pop()) || '';   // cible = dossier du témoignage
