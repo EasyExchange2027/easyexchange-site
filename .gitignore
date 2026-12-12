@@ -3,3 +3,5 @@
 /backend/
 # E-mail KEDGE (livrables internes, jamais publiés sur le site)
 email-kedge-temoignage*
+# i18n : liste de travail régénérée par « build.py extract » (transitoire)
+i18n/todo.json

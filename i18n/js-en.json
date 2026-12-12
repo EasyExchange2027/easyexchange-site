@@ -1,0 +1,42 @@
+{
+ "signaler.js": [
+  {"fr": "<b>Sommaire</b>", "en": "<b>Contents</b>"},
+  {"fr": "['Contenu inapproprié ou offensant', 'Informations personnelles', 'Faux témoignage ou spam', 'Erreur factuelle', 'Autre']", "en": "['Inappropriate or offensive content', 'Personal information', 'Fake testimonial or spam', 'Factual error', 'Other']"},
+  {"fr": "'Signaler une erreur ou un contenu'", "en": "'Report an error or content'"},
+  {"fr": "<h2>Signaler</h2><p>Un contenu te semble faux, choquant ou dévoile des informations personnelles ? Dis-le-nous, l’équipe vérifie.</p>", "en": "<h2>Report</h2><p>Does something look false or shocking, or reveal personal information? Tell us — the team checks.</p>"},
+  {"fr": ">Raison</label>", "en": ">Reason</label>"},
+  {"fr": ">Détails (facultatif)</label>", "en": ">Details (optional)</label>"},
+  {"fr": ">Ton e-mail (facultatif, pour te répondre)</label>", "en": ">Your email (optional, so we can reply)</label>"},
+  {"fr": "value=\"cancel\">Annuler</button>", "en": "value=\"cancel\">Cancel</button>"},
+  {"fr": "btn-sm\">Envoyer</button>", "en": "btn-sm\">Send</button>"},
+  {"fr": "out.textContent = 'Envoi…'", "en": "out.textContent = 'Sending…'"},
+  {"fr": "'Merci, c’est envoyé. L’équipe va vérifier. ✓'", "en": "'Thanks, it’s sent. The team will check it. ✓'"},
+  {"fr": "'Erreur. Réessaie.'", "en": "'Error. Try again.'"},
+  {"fr": "'Impossible de joindre le serveur.'", "en": "'Could not reach the server.'"}
+ ],
+ "temoigner.js": [
+  {"fr": ".replace('Continuer', 'Envoyer mon témoignage')", "en": ".replace('Continue', 'Send my testimonial')"},
+  {"fr": "'Choisis une note de 1 à 5.' : 'Choisis une réponse.'", "en": "'Pick a rating from 1 to 5.' : 'Pick an answer.'"},
+  {"fr": "'Précise ta réponse.'", "en": "'Please give details.'"},
+  {"fr": "'Choisis ton université dans la liste.'", "en": "'Pick your university from the list.'"},
+  {"fr": "'Ce champ est obligatoire.'", "en": "'This field is required.'"},
+  {"fr": "'Indique une adresse e-mail valide.'", "en": "'Enter a valid email address.'"},
+  {"fr": "'Indique un nombre (en euros).'", "en": "'Enter a number (in euros).'"},
+  {"fr": "['', 'Décevant', 'Bof', 'Correct', 'Très bien', 'Exceptionnel']", "en": "['', 'Disappointing', 'Meh', 'OK', 'Very good', 'Exceptional']"},
+  {"fr": "Aucune université trouvée. Essaie la ville ou le pays.", "en": "No university found. Try the city or the country."},
+  {"fr": "'Brouillon enregistré sur cet appareil'", "en": "'Draft saved on this device'"},
+  {"fr": "'On a repris ton brouillon là où tu l’avais laissé'", "en": "'We’ve picked up your draft where you left off'"},
+  {"fr": "Tu es sur l’aperçu du site : l’envoi est désactivé ici et ne fonctionnera que sur le site en ligne. ", "en": "You’re on the site preview: sending is disabled here and will only work on the live site. "},
+  {"fr": "Le questionnaire n’est pas encore relié à notre base de témoignages. Réessaie un peu plus tard : tes réponses sont gardées sur cet appareil.", "en": "The questionnaire isn’t connected to our testimonials database yet. Please try again a little later: your answers are saved on this device."},
+  {"fr": "Tes réponses sont gardées sur cet appareil.", "en": "Your answers are saved on this device."},
+  {"fr": "'Envoi en cours…'", "en": "'Sending…'"},
+  {"fr": "'Raconte ton échange'", "en": "'Tell us about your exchange'"},
+  {"fr": "'Tu es parti en échange ? Raconte-le en 10 minutes pour aider les prochains Kedgers :'", "en": "'Been on exchange? Share it in 10 minutes to help the next Kedgers:'"},
+  {"fr": "'Lien copié !'", "en": "'Link copied!'"}
+ ],
+ "globe.js": [
+  {"fr": "université${m.u > 1 ? 's' : ''}", "en": "universit${m.u > 1 ? 'ies' : 'y'}"},
+  {"fr": "' témoignage'", "en": "' testimonial'"},
+  {"fr": "<b>Voir le pays →</b>", "en": "<b>See the country →</b>"}
+ ]
+}

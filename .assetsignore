@@ -1,0 +1,12 @@
+# Fichiers du dépôt à ne pas mettre en ligne (lu par Cloudflare Workers Assets).
+# Sans effet sur GitHub Pages : là-bas, exclure via .gitignore ou _config.yml.
+.git
+.gitignore
+.assetsignore
+.nojekyll
+wrangler.jsonc
+README.md
+i18n
+backend
+promo
+email-kedge-*
