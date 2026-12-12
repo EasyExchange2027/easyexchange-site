@@ -15,7 +15,7 @@ import sys, re, json, html, pathlib, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 I18N = ROOT / 'i18n'
-BASE = 'https://easyexchange2027.github.io/easyexchange-site/'
+BASE = 'https://easyexchange.fr/'
 SKIP_DIRS = {'en', 'i18n', 'admin', '.git', '.impeccable', '.ruff_cache', 'assets', 'img'}
 INLINE = {'a', 'b', 'strong', 'em', 'i', 'span', 'small', 'br', 'code', 'sup', 'sub', 'abbr', 'kbd', 'u',
           'mark', 'time', 'q', 's', 'wbr', 'img', 'svg', 'bdi', 'cite', 'del', 'ins', 'data', 'var'}
@@ -190,15 +190,17 @@ def switcher(s, rel, to_en):
     # EasyExchange : le menu se place dans .hdr-actions, juste avant le bouton « Témoigner »
     return s.replace('<a class="btn btn-primary btn-sm hdr-cta"', menu + '\n    <a class="btn btn-primary btn-sm hdr-cta"', 1)
 
-def alternates(s, rel):
+def alternates(s, rel, to_en=False):
+    # Régénère canonical + hreflang depuis BASE à chaque build (suit un changement de domaine).
     url = page_url(rel)
+    canon = f'<link rel="canonical" href="{BASE}{"en/" if to_en else ""}{url}">'
     alt = (f'<link rel="alternate" hreflang="fr" href="{BASE}{url}"><link rel="alternate" hreflang="en" href="{BASE}en/{url}">'
            f'<link rel="alternate" hreflang="x-default" href="{BASE}{url}">')
-    # retire aussi les sauts de ligne autour : sinon chaque reconstruction ajoutait une ligne vide
+    # retire canonical + alternates existants (avec les sauts de ligne autour), puis réinsère à neuf
     s = re.sub(r'\n*(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">)+\n*', '', s)
-    if '<link rel="canonical"' not in s:  # EasyExchange : pages sans canonical -> on l'ajoute après <title>
-        s = re.sub(r'(</title>)', lambda m: m.group(1) + f'\n<link rel="canonical" href="{BASE}{url}">', s, count=1)
-    return re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + '\n' + alt + '\n', s, count=1)
+    if '<link rel="canonical"' in s:
+        return re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: canon + '\n' + alt, s, count=1)
+    return re.sub(r'(</title>)', lambda m: m.group(1) + '\n' + canon + '\n' + alt, s, count=1)  # pages sans canonical : après <title>
 
 def translate_page(s, rel, D, mirrored, miss):
     toks, segs = segments(s)
@@ -228,7 +230,7 @@ def translate_page(s, rel, D, mirrored, miss):
     s = s.replace('<html lang="fr"', '<html lang="en"', 1).replace('"inLanguage": "fr"', '"inLanguage": "en"')
     url = page_url(rel)
     s = s.replace(f'href="{BASE}{url}"', f'href="{BASE}en/{url}"').replace(f'content="{BASE}{url}"', f'content="{BASE}en/{url}"')
-    s = alternates(s, rel)
+    s = alternates(s, rel, to_en=True)
     s = rewrite_urls(s, rel, mirrored)
     return switcher(s, rel, False)
 

@@ -6,7 +6,7 @@ const STILL = document.documentElement.classList.contains('globe-still');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
 const D2R = Math.PI / 180;
 let tLam = null, tPhi = null, G = null, W = 0, R = 0, dpr = 1, lam = -10, phi = 22, vel = .06, drag = null, hold = 0, hover = null, t0 = performance.now();
-const HOME = (() => { const c = window.EE && EE.campus && EE.campus.get(); return c && c.ll ? c.ll : [5.37, 43.3]; })(); // campus de l'étudiant (Marseille par défaut)
+const HOME = (() => { const c = window.EE && EE.campus && EE.campus.get(); return c && c.ll ? c.ll : [2.4, 46.6]; })(); // campus de l'étudiant (France par défaut)
 const arcs = [];
 fetch(box.dataset.src).then(r => r.json()).then(g => {
   G = g; G.n = g.p.length / 3; G.xyz = new Float32Array(G.n * 3); G.cc = new Uint8Array(G.n);
