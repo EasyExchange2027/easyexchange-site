@@ -197,11 +197,7 @@
     if (kind === 'fail' && msg) form.querySelector('.qfail-msg').textContent = msg;
     $nav.hidden = true; $legal.hidden = kind === 'done';
     form.querySelector('.qbar').hidden = kind === 'done';
-    if (kind === 'done') { store.del();
-      try { // le choix « Écrire à » se retrouve dans Mon espace > Réglages
-        const ss = JSON.parse(localStorage.getItem('ee-session') || 'null'), c = form.querySelector('[name=contact]:checked');
-        if (ss && ss.email && c) { const k = 'ee-prefs:' + ss.email, p = JSON.parse(localStorage.getItem(k) || '{}'); p.contact = /^oui/i.test(c.value); localStorage.setItem(k, JSON.stringify(p)); }
-      } catch (_) {} }
+    if (kind === 'done') store.del();
     $next.disabled = false;
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
