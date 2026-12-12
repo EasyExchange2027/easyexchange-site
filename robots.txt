@@ -1,3 +1,4 @@
 # EasyExchange : les témoignages sont publics, ouverts aux moteurs de recherche.
 User-agent: *
 Allow: /
+Disallow: /admin/
