@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) : fichiers internes non publiés sur le site.
+# Les pages sont du HTML statique SANS front matter -> Jekyll les copie telles
+# quelles (aucun traitement Liquid). Nécessite l'absence de .nojekyll.
+exclude:
+  - i18n
+  - backend
+  - promo
+  - README.md
+  - wrangler.jsonc
+  - .assetsignore
+  - .claude
+  - email-kedge-temoignage.html
+  - email-kedge-temoignage-cid.html
+  - email-kedge-temoignage-inline.html
