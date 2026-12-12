@@ -1,0 +1,10 @@
+// Cloudflare : site statique servi depuis la racine du dépôt.
+{
+  "name": "easyexchange",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
