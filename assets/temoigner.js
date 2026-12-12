@@ -168,7 +168,7 @@
   }
 
   /* ---------- envoi ---------- */
-  const API = form.dataset.api || document.documentElement.dataset.rappelApi || '';   // même serveur que connexion/questions/rappels (posé par app.js sur odyleap.com)
+  const API = form.dataset.api || document.documentElement.dataset.rappelApi || '';   // l'URL vient de data-api dans le HTML (déploiement Google Apps Script)
   let jeton = '';   // jeton de session : le serveur refuse un témoignage sans lui
   const PREVIEW = /claudeusercontent\.com$|claude\.ai$|^localhost$|^127\.|^\[?::1\]?$|\.local$/.test(location.hostname);
   function payload() {
