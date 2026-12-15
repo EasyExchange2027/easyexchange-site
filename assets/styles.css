@@ -1415,3 +1415,15 @@ html{font-synthesis-style:none}
 .adm-par{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.adm-par .fq-in{width:150px;padding:6px 10px}
 .adm-par[hidden]{display:none}
 .adm-ask{display:grid;gap:12px;max-width:560px}.adm-ask p{margin:0;line-height:1.5}.adm-ask b{font-size:17px}.adm-ask .btn{justify-self:start}
+
+/* Page témoigner : intro à gauche, questionnaire à droite, visible direct */
+.ptemoigner{padding:clamp(96px,11vw,120px) 0 clamp(48px,7vw,96px)}
+.qsplit{display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.qsplit .tintro{position:sticky;top:100px}
+.qsplit .tintro .display{font-size:clamp(30px,3.4vw,46px);line-height:1.05}
+.qsplit .tintro .crumbs{margin-bottom:16px}
+.qsplit .tintro .lead{margin-top:14px;font-size:16px}
+.qsplit .tintro .stats{margin-top:26px}
+.qsplit .qcol{min-width:0}
+.qsplit .qcol .qform{max-width:none}
+@media(max-width:900px){.qsplit{grid-template-columns:1fr;gap:20px}.qsplit .tintro{position:static}.ptemoigner{padding-top:clamp(90px,22vw,104px)}}
