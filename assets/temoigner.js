@@ -37,7 +37,19 @@
 
   /* ---------- validation ---------- */
   function err(q, msg) { q.classList.toggle('bad', !!msg); const p = q.querySelector('.fq-err'); if (p) p.textContent = msg || ''; }
+  /* questions conditionnelles : data-if="nom=valeur" (ex. l'e-mail n'apparaît que si on accepte d'être recontacté) */
+  function syncIf() {
+    form.querySelectorAll('.fq[data-if]').forEach(q => {
+      const [n, v] = q.dataset.if.split('=');
+      const c = form.querySelector('input[name="' + n + '"]:checked');
+      const on = !!c && c.value === v;
+      q.hidden = !on;
+      if (!on) { q.querySelectorAll('input, textarea').forEach(el => { if (el.type !== 'radio' && el.type !== 'checkbox') el.value = ''; }); err(q, ''); }
+    });
+  }
+  form.addEventListener('change', syncIf);
   function check(q) {
+    if (q.hidden) return err(q, ''), true;
     const k = q.dataset.k, req = q.dataset.req === '1';
     if (k === 'radio' || k === 'check' || k === 'rating') {
       const on = [...q.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked')];
@@ -163,6 +175,7 @@
     });
     if (s.uni && uHid.value) uIn.value = s.uni;
     form.querySelectorAll('.fq').forEach(q => { syncOther(q); if (q.dataset.k === 'rating') syncRate(q); });
+    syncIf();
     $save.textContent = 'On a repris ton brouillon là où tu l’avais laissé';
     return Math.min(s.step || 0, N - 1);
   }
@@ -175,6 +188,7 @@
     const d = {};
     form.querySelectorAll('.fq').forEach(q => {
       const k = q.dataset.e, kind = q.dataset.k;
+      if (q.hidden) { d[k] = ''; return; }
       if (kind === 'check') { d[k] = [...q.querySelectorAll('input:checked')].map(i => i.value); return; }
       if (kind === 'radio' || kind === 'rating') {
         const c = q.querySelector('input:checked'); let v = c ? c.value : '';
@@ -193,6 +207,7 @@
     sending = false;
     steps.forEach(s => s.hidden = true);
     form.querySelector('.qdone').hidden = kind !== 'done';
+    const mailLine = form.querySelector('[data-if-email]'); if (mailLine) mailLine.hidden = !(form.querySelector('#q-email') || {}).value;
     form.querySelector('.qfail').hidden = kind !== 'fail';
     if (kind === 'fail' && msg) form.querySelector('.qfail-msg').textContent = msg;
     $nav.hidden = true; $legal.hidden = kind === 'done';
