@@ -8,6 +8,7 @@
   const $nav = form.querySelector('.qnav2'), $bar = form.querySelector('.qbar-track i'), $n = form.querySelector('.qbar-n b');
   const $save = form.querySelector('.qsave'), $legal = form.querySelector('.qlegal');
   const KEY = 'ee-temoignage-v1';
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const NEXT_HTML = $next.innerHTML;
   const SEND_HTML = NEXT_HTML.replace('Continue', 'Send my testimonial');
   let cur = 0, sending = false, timer = null;
@@ -37,7 +38,19 @@
 
   /* ---------- validation ---------- */
   function err(q, msg) { q.classList.toggle('bad', !!msg); const p = q.querySelector('.fq-err'); if (p) p.textContent = msg || ''; }
+  /* questions conditionnelles : data-if="nom=valeur" (ex. l'e-mail n'apparaît que si on accepte d'être recontacté) */
+  function syncIf() {
+    form.querySelectorAll('.fq[data-if]').forEach(q => {
+      const [n, v] = q.dataset.if.split('=');
+      const c = form.querySelector('input[name="' + n + '"]:checked');
+      const on = !!c && c.value === v;
+      q.hidden = !on;
+      if (!on) { q.querySelectorAll('input, textarea').forEach(el => { if (el.type !== 'radio' && el.type !== 'checkbox') el.value = ''; }); err(q, ''); }
+    });
+  }
+  form.addEventListener('change', syncIf);
   function check(q) {
+    if (q.hidden) return err(q, ''), true;
     const k = q.dataset.k, req = q.dataset.req === '1';
     if (k === 'radio' || k === 'check' || k === 'rating') {
       const on = [...q.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked')];
@@ -48,8 +61,8 @@
     }
     const inp = k === 'uni' ? q.querySelector('input[type=hidden]') : q.querySelector('.fq-in');
     const v = (inp.value || '').trim();
-    if (k === 'uni' && !v && q.querySelector('.uni-in').value.trim()) return err(q, 'Pick your university from the list.'), false;
-    if (req && !v) return err(q, k === 'uni' ? 'Pick your university from the list.' : 'This field is required.'), false;
+    if (k === 'uni' && !v && q.querySelector('.uni-in').value.trim()) return err(q, (EN ? 'Pick your university from the list (or the “not in the list” option).' : 'Choisis ton université dans la liste (ou l’option « pas dans la liste »).')), false;
+    if (req && !v) return err(q, k === 'uni' ? (EN ? 'Pick your university from the list (or the “not in the list” option).' : 'Choisis ton université dans la liste (ou l’option « pas dans la liste »).') : 'This field is required.'), false;
     if (v && k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err(q, 'Enter a valid email address.'), false;
     if (v && k === 'number' && !/^\d+([.,]\d+)?$/.test(v.replace(/\s/g, ''))) return err(q, 'Enter a number (in euros).'), false;
     return err(q, ''), true;
@@ -98,13 +111,14 @@
   const uIn = uq.querySelector('.uni-in'), uHid = uq.querySelector('input[type=hidden]'), uList = uq.querySelector('.uni-list');
   let uRes = [], uAct = -1;
   const label = u => u.n + (u.f ? ' · ' + u.f : '') + ' (' + u.c + ')';
-  function pick(u) { uHid.value = u.r; uIn.value = u.n + ' (' + u.c + ')'; close(); check(uq); save(); }
+  function pick(u) { uHid.value = u.r; uIn.value = u.free ? u.n : u.n + ' (' + u.c + ')'; close(); check(uq); save(); }
   function close() { uList.hidden = true; uIn.setAttribute('aria-expanded', 'false'); uAct = -1; }
   function render() {
     const words = fold(uIn.value).split(/\s+/).filter(Boolean);
     uRes = (words.length ? UNIS.filter(u => words.every(w => u.k.includes(w))) : UNIS).slice(0, 8);
     uList.innerHTML = '';
-    if (!uRes.length) { uList.innerHTML = '<li class="none">No university found. Try the city or the country.</li>'; }
+    const typed = uIn.value.trim();
+    if (!uRes.length) { uList.innerHTML = '<li class="none">' + (EN ? 'No university found. Try the city or the country.' : 'Aucune université trouvée. Essaie la ville ou le pays.') + '</li>'; }
     uRes.forEach((u, k) => {
       const li = document.createElement('li');
       li.id = 'uo' + k; li.setAttribute('role', 'option');
@@ -114,6 +128,18 @@
       li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(u); });
       uList.appendChild(li);
     });
+    /* université absente de la liste : on l'accepte quand même, l'équipe vérifie à la main avant publication */
+    if (typed.length >= 3) {
+      const free = { n: typed, f: '', c: EN ? 'not in the list' : 'hors liste', r: 'Hors liste : ' + typed, free: true };
+      uRes.push(free);
+      const li = document.createElement('li');
+      li.id = 'uo' + (uRes.length - 1); li.setAttribute('role', 'option'); li.className = 'free';
+      li.innerHTML = '<b></b><small></small>';
+      li.querySelector('b').textContent = (EN ? 'My university is not in the list: ' : 'Mon université n’est pas dans la liste : ') + '« ' + typed + ' »';
+      li.querySelector('small').textContent = EN ? 'Type its full name and city, we will check it' : 'Écris son nom complet et sa ville, on vérifiera';
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(free); });
+      uList.appendChild(li);
+    }
     uList.hidden = false; uIn.setAttribute('aria-expanded', 'true');
   }
   function act(k) {
@@ -163,6 +189,7 @@
     });
     if (s.uni && uHid.value) uIn.value = s.uni;
     form.querySelectorAll('.fq').forEach(q => { syncOther(q); if (q.dataset.k === 'rating') syncRate(q); });
+    syncIf();
     $save.textContent = 'We’ve picked up your draft where you left off';
     return Math.min(s.step || 0, N - 1);
   }
@@ -175,6 +202,7 @@
     const d = {};
     form.querySelectorAll('.fq').forEach(q => {
       const k = q.dataset.e, kind = q.dataset.k;
+      if (q.hidden) { d[k] = ''; return; }
       if (kind === 'check') { d[k] = [...q.querySelectorAll('input:checked')].map(i => i.value); return; }
       if (kind === 'radio' || kind === 'rating') {
         const c = q.querySelector('input:checked'); let v = c ? c.value : '';
@@ -193,6 +221,7 @@
     sending = false;
     steps.forEach(s => s.hidden = true);
     form.querySelector('.qdone').hidden = kind !== 'done';
+    const mailLine = form.querySelector('[data-if-email]'); if (mailLine) mailLine.hidden = !(form.querySelector('#q-email') || {}).value;
     form.querySelector('.qfail').hidden = kind !== 'fail';
     if (kind === 'fail' && msg) form.querySelector('.qfail-msg').textContent = msg;
     $nav.hidden = true; $legal.hidden = kind === 'done';

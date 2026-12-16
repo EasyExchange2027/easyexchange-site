@@ -8,6 +8,7 @@
   const $nav = form.querySelector('.qnav2'), $bar = form.querySelector('.qbar-track i'), $n = form.querySelector('.qbar-n b');
   const $save = form.querySelector('.qsave'), $legal = form.querySelector('.qlegal');
   const KEY = 'ee-temoignage-v1';
+  const EN = (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const NEXT_HTML = $next.innerHTML;
   const SEND_HTML = NEXT_HTML.replace('Continuer', 'Envoyer mon témoignage');
   let cur = 0, sending = false, timer = null;
@@ -60,8 +61,8 @@
     }
     const inp = k === 'uni' ? q.querySelector('input[type=hidden]') : q.querySelector('.fq-in');
     const v = (inp.value || '').trim();
-    if (k === 'uni' && !v && q.querySelector('.uni-in').value.trim()) return err(q, 'Choisis ton université dans la liste.'), false;
-    if (req && !v) return err(q, k === 'uni' ? 'Choisis ton université dans la liste.' : 'Ce champ est obligatoire.'), false;
+    if (k === 'uni' && !v && q.querySelector('.uni-in').value.trim()) return err(q, (EN ? 'Pick your university from the list (or the “not in the list” option).' : 'Choisis ton université dans la liste (ou l’option « pas dans la liste »).')), false;
+    if (req && !v) return err(q, k === 'uni' ? (EN ? 'Pick your university from the list (or the “not in the list” option).' : 'Choisis ton université dans la liste (ou l’option « pas dans la liste »).') : 'Ce champ est obligatoire.'), false;
     if (v && k === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err(q, 'Indique une adresse e-mail valide.'), false;
     if (v && k === 'number' && !/^\d+([.,]\d+)?$/.test(v.replace(/\s/g, ''))) return err(q, 'Indique un nombre (en euros).'), false;
     return err(q, ''), true;
@@ -110,13 +111,14 @@
   const uIn = uq.querySelector('.uni-in'), uHid = uq.querySelector('input[type=hidden]'), uList = uq.querySelector('.uni-list');
   let uRes = [], uAct = -1;
   const label = u => u.n + (u.f ? ' · ' + u.f : '') + ' (' + u.c + ')';
-  function pick(u) { uHid.value = u.r; uIn.value = u.n + ' (' + u.c + ')'; close(); check(uq); save(); }
+  function pick(u) { uHid.value = u.r; uIn.value = u.free ? u.n : u.n + ' (' + u.c + ')'; close(); check(uq); save(); }
   function close() { uList.hidden = true; uIn.setAttribute('aria-expanded', 'false'); uAct = -1; }
   function render() {
     const words = fold(uIn.value).split(/\s+/).filter(Boolean);
     uRes = (words.length ? UNIS.filter(u => words.every(w => u.k.includes(w))) : UNIS).slice(0, 8);
     uList.innerHTML = '';
-    if (!uRes.length) { uList.innerHTML = '<li class="none">Aucune université trouvée. Essaie la ville ou le pays.</li>'; }
+    const typed = uIn.value.trim();
+    if (!uRes.length) { uList.innerHTML = '<li class="none">' + (EN ? 'No university found. Try the city or the country.' : 'Aucune université trouvée. Essaie la ville ou le pays.') + '</li>'; }
     uRes.forEach((u, k) => {
       const li = document.createElement('li');
       li.id = 'uo' + k; li.setAttribute('role', 'option');
@@ -126,6 +128,18 @@
       li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(u); });
       uList.appendChild(li);
     });
+    /* université absente de la liste : on l'accepte quand même, l'équipe vérifie à la main avant publication */
+    if (typed.length >= 3) {
+      const free = { n: typed, f: '', c: EN ? 'not in the list' : 'hors liste', r: 'Hors liste : ' + typed, free: true };
+      uRes.push(free);
+      const li = document.createElement('li');
+      li.id = 'uo' + (uRes.length - 1); li.setAttribute('role', 'option'); li.className = 'free';
+      li.innerHTML = '<b></b><small></small>';
+      li.querySelector('b').textContent = (EN ? 'My university is not in the list: ' : 'Mon université n’est pas dans la liste : ') + '« ' + typed + ' »';
+      li.querySelector('small').textContent = EN ? 'Type its full name and city, we will check it' : 'Écris son nom complet et sa ville, on vérifiera';
+      li.addEventListener('mousedown', ev => { ev.preventDefault(); pick(free); });
+      uList.appendChild(li);
+    }
     uList.hidden = false; uIn.setAttribute('aria-expanded', 'true');
   }
   function act(k) {
